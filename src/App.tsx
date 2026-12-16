@@ -4,7 +4,7 @@ import {
   CalendarDays, Check, ChevronDown, ChevronRight, CircleHelp, Clock3,
   CreditCard, DollarSign, Home, Map, MapPin, Menu, Package, Search,
   Settings, ShieldCheck, ShoppingBag, Store, Users,
-  Wallet, X, Zap, Star, Heart, SlidersHorizontal, Truck
+  Wallet, X, Zap, Star, Heart, SlidersHorizontal, Truck, LocateFixed, Layers, TrendingUp
 } from 'lucide-react'
 
 type Role = 'cliente' | 'comercio' | 'repartidor' | 'admin'
@@ -136,13 +136,46 @@ function RiderView({
   setQuery: (value: string) => void
   action: (message: string) => void
 }) {
-  return <>
-    <div className="welcome-banner"><div className="welcome-symbol"><Bike size={24}/></div><div><strong>¡Hola, Carlos!</strong><span>Tu jornada está lista. Revisa los pedidos cercanos.</span></div><div className={`availability ${available ? 'is-on' : 'is-off'}`}><span className="pulse"/>{available ? 'Disponible' : 'No disponible'}<button onClick={() => setAvailable(!available)} aria-label="Cambiar disponibilidad"><span/></button></div></div>
-    <div className="stats-grid"><Stat label="Entregas de hoy" value="8" trend="+2 vs. ayer" icon={Package}/><Stat label="Ganancias de hoy" value="$32.500" trend="+12,5%" icon={Wallet}/><Stat label="Distancia recorrida" value="24,6 km" icon={Map}/><Stat label="Calificación" value="4,9 / 5" trend="Excelente" icon={Activity}/></div>
-    <div className="section-grid rider-grid"><section className="panel"><div className="panel-heading"><div><h2>Pedidos disponibles</h2><p>Oportunidades cerca de tu ubicación</p></div><button className="text-button" onClick={() => action('Mostrando todos los pedidos')}>Ver todos <ChevronRight size={15}/></button></div><div className="search-box"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar comercio o pedido..."/></div><div className="order-list">{filteredOrders.map(o => <div className="order-row" key={o.id}><div className={`store-icon ${o.color}`}><Store size={19}/></div><div className="order-main"><div className="order-title"><strong>{o.store}</strong><span>{o.id}</span></div><p>{o.detail}</p><div className="order-meta"><span><Clock3 size={13}/>{o.time}</span><span><MapPin size={13}/>{o.distance}</span></div></div><div className="order-side"><strong>{o.amount}</strong><button className="button button-small button-primary" onClick={() => action(`Pedido ${o.id} seleccionado`)}>Ver pedido</button></div></div>)}</div></section>
-      <section className="panel map-panel"><div className="panel-heading"><div><h2>Actividad en tu zona</h2><p>Centro de Temuco</p></div><button className="icon-button" onClick={() => action('Mapa centrado en tu ubicación')}><MapPin size={17}/></button></div><div className="map-illustration"><div className="map-road road-a"/><div className="map-road road-b"/><div className="map-road road-c"/><div className="map-block block-a"/><div className="map-block block-b"/><div className="map-block block-c"/><div className="map-route"/><span className="map-pin pin-store"><Store size={16}/></span><span className="map-pin pin-rider"><Bike size={17}/></span><span className="map-label">Tu ubicación</span><span className="map-label label-store">3 comercios cercanos</span></div><div className="map-legend"><span><i className="legend-green"/>Comercios</span><span><i className="legend-blue"/>Repartidor</span><button className="text-button" onClick={() => action('La vista de mapa completo estará disponible al conectar el proveedor de mapas')}>Abrir mapa <ChevronRight size={14}/></button></div></section></div>
-    <div className="bottom-grid"><section className="panel"><div className="panel-heading"><div><h2>Últimas entregas</h2><p>Actividad reciente</p></div><button className="text-button" onClick={() => action('Historial completo próximamente')}>Historial <ChevronRight size={14}/></button></div><div className="table-wrap"><table><thead><tr><th>Pedido</th><th>Comercio</th><th>Hora</th><th>Pago</th><th>Estado</th></tr></thead><tbody>{orders.map((o,i)=><tr key={o.id}><td className="strong-cell">{o.id}</td><td>{o.store}</td><td>{['10:24','09:56','09:20'][i]}</td><td className="strong-cell">{o.amount}</td><td><span className="status status-done"><Check size={12}/>Entregado</span></td></tr>)}</tbody></table></div></section><section className="panel goal-panel"><div className="panel-heading"><div><h2>Meta diaria</h2><p>Progreso de tus ganancias</p></div><span className="soft-tag">Hoy</span></div><div className="goal-value">$32.500 <small>/ $40.000</small></div><div className="progress"><span style={{width:'81.25%'}}/></div><div className="goal-foot"><span>81% completado</span><strong>Faltan $7.500</strong></div><div className="goal-note"><Zap size={16}/>¡Vas muy bien! Estás cerca de tu objetivo.</div></section></div>
-  </>
+  return <div className="rider-experience">
+    <section className="rider-profile-card">
+      <div className="rider-profile-main">
+        <div className="rider-avatar"><Bike size={34}/><span className="rider-online-dot"/></div>
+        <div className="rider-greeting"><span className="rider-kicker">TU ESPACIO DE REPARTIDOR</span><h2>¡Hola, Carlos!</h2><p>Repartidor · Temuco, Chile</p><span className={`rider-online-label ${available ? 'online' : 'offline'}`}><i/>{available ? 'En línea' : 'Desconectado'}</span></div>
+      </div>
+      <div className="rider-availability-control"><div><strong>Disponible para recibir pedidos</strong><small>{available ? 'Recibirás nuevas oportunidades cercanas' : 'Activa tu disponibilidad para recibir pedidos'}</small></div><button className={`rider-switch ${available ? 'on' : ''}`} onClick={() => setAvailable(!available)} aria-label="Cambiar disponibilidad"><span/></button></div>
+      <div className="rider-profile-tip"><MapPin size={17}/><span><strong>Zona de operación</strong>Temuco, Chile</span><button onClick={() => action('La selección de zona estará disponible próximamente')}>Cambiar</button></div>
+    </section>
+
+    <section className="rider-kpi-grid">
+      <article className="rider-kpi"><span className="rider-kpi-icon"><Package size={19}/></span><strong>8</strong><small>Entregas hoy</small></article>
+      <article className="rider-kpi"><span className="rider-kpi-icon"><DollarSign size={19}/></span><strong>$32.500</strong><small>Ganancias hoy</small></article>
+      <article className="rider-kpi"><span className="rider-kpi-icon"><Star size={19}/></span><strong>92%</strong><small>Calificación</small></article>
+    </section>
+
+    <div className="rider-content-grid">
+      <section className="panel rider-orders-panel">
+        <div className="panel-heading"><div><h2>Pedidos disponibles</h2><p>Recibe pedidos cercanos a tu ubicación</p></div><span className="rider-count">{filteredOrders.length} disponibles</span></div>
+        <div className="search-box rider-search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar pedidos o comercios..."/></div>
+        <div className="rider-job-list">{filteredOrders.map((o,i) => <article className="rider-job-card" key={o.id}>
+          <div className="rider-job-top"><span className={`rider-time-chip time-${i}`}><Clock3 size={13}/>{o.time} · {o.distance}</span><strong>{o.amount}</strong></div>
+          <div className="rider-job-business"><span className={`rider-business-icon ${o.color}`}><Store size={19}/></span><div><strong>{o.store}</strong><small>{['Av. Alemania 0123, Temuco','Av. Pablo Neruda 1100, Temuco','Av. Caupolicán 0890, Temuco'][i]}</small><small>{o.detail}</small></div></div>
+          <div className="rider-job-destination"><MapPin size={16}/><span><strong>Destino ({['2.8','3.4','4.1'][i]} km)</strong><small>{['Los Notros 0456, Temuco','Portal de la Frontera, Temuco','Labranza, Temuco'][i]}</small></span></div>
+          <button className="button button-primary rider-accept" onClick={() => action(`Pedido ${o.id} aceptado. Preparando navegación.`)}>Aceptar pedido</button>
+        </article>)}</div>
+        {filteredOrders.length===0 && <div className="rider-empty">No encontramos pedidos con esa búsqueda.</div>}
+      </section>
+
+      <div className="rider-side-column">
+        <section className="panel rider-zone-panel"><div className="panel-heading"><div><h2>Tu zona de reparto</h2><p>Pedidos activos cerca de ti</p></div><button className="icon-button" onClick={() => action('Centrando mapa en tu ubicación')}><LocateFixed size={17}/></button></div>
+          <div className="rider-map-preview"><div className="rider-map-street street-one"/><div className="rider-map-street street-two"/><div className="rider-map-street street-three"/><div className="rider-map-route"/><span className="rider-map-shop"><Store size={17}/></span><span className="rider-map-bike"><Bike size={18}/></span><span className="rider-map-time">5 min<br/><small>1.2 km</small></span><button className="rider-map-layer" onClick={() => action('Capas del mapa')}><Layers size={16}/></button></div>
+          <div className="rider-map-caption"><span className="rider-map-pin-dot"/><div><strong>Zona de alto movimiento</strong><small>Centro de Temuco · Más pedidos en tu zona</small></div><ChevronRight size={17}/></div>
+        </section>
+        <section className="panel rider-earnings-panel"><div className="panel-heading"><div><h2>Ganancias de hoy</h2><p>Tu actividad diaria</p></div><span className="rider-trend"><TrendingUp size={14}/> +12%</span></div><strong className="rider-earnings-total">$32.500</strong><div className="rider-earnings-breakdown"><span><b>8</b>Entregas</span><span><b>24,6 km</b>Recorridos</span><span><b>3,9 h</b>Conectado</span></div><button className="text-button" onClick={() => action('Abriendo resumen de ganancias')}>Ver resumen completo <ChevronRight size={14}/></button></section>
+      </div>
+    </div>
+
+    <section className="panel rider-history-panel"><div className="panel-heading"><div><h2>Últimas entregas</h2><p>Tu actividad reciente</p></div><button className="text-button" onClick={() => action('Abriendo historial de entregas')}>Ver todas <ChevronRight size={14}/></button></div><div className="rider-history-list">{orders.map((o,i)=><div className="rider-history-row" key={o.id}><span className={`rider-history-icon ${o.color}`}>{i===0?<Store size={17}/>:i===1?<Package size={17}/>:<Bike size={17}/>}</span><div><strong>{o.id}</strong><small>{o.store}</small></div><span className="rider-history-time">{['10:24','09:56','09:20'][i]}</span><strong className="rider-history-amount">{o.amount}</strong><Check className="rider-history-check" size={16}/></div>)}</div></section>
+  </div>
 }
 
 function MerchantView({query,setQuery,action}: any) {
